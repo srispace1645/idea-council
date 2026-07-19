@@ -1,15 +1,32 @@
 ---
-name: ai-advisor-council
+name: idea-council
 description: "Run any question, idea, or decision through a council of 5 AI advisors who independently analyze it, peer-review each other anonymously, and synthesize a final verdict. Inspired by Andrej Karpathy's LLM Council methodology. MANDATORY TRIGGERS: 'council this', 'run the council', 'war room this', 'pressure-test this', 'stress-test this', 'debate this'. STRONG TRIGGERS (use when combined with a real decision or tradeoff): 'should I X or Y', 'which option', 'what would you do', 'is this the right move', 'validate this', 'get multiple perspectives', 'I can't decide', 'I'm torn between'. Do NOT trigger on simple yes/no questions, factual lookups, or casual 'should I' without a meaningful tradeoff. DO trigger when the user presents a genuine decision with stakes, multiple options, and context that suggests they want it pressure-tested from multiple angles."
 ---
 
-# AI Advisor Council
+# Idea Council
 
 One AI, one answer, one perspective. You have no way to know if it's the best answer or just the first one that came out.
 
 This skill fixes that by spinning up 5 independent advisors inside Claude, each with a different thinking style. They analyze your question independently, review each other's work anonymously, and a chairman synthesizes it all into one clear verdict — including where they agree, where they clash, and what to do first.
 
 Adapted from Andrej Karpathy's LLM Council concept (multiple models, peer review, chairman synthesis). This version runs entirely inside Claude using sub-agents with different thinking lenses instead of different models.
+
+---
+
+## Important: how this differs from the original LLM Council
+
+Karpathy's original LLM Council queries **several different model vendors** (e.g. GPT, Gemini, Claude, Grok) and compares their genuinely distinct outputs. That gives real diversity — different training data, different architectures, different biases.
+
+This skill instead spawns **5 Claude sub-agents**, each given a different persona/thinking-style instruction, but all running on the **same underlying Claude model**. It simulates perspective diversity through prompting, not true cross-vendor diversity. All 5 "advisors" share the same training and the same blind spots — the council surfaces different angles of reasoning, but it cannot catch a bias that's baked into the model itself the way a true multi-vendor council could.
+
+## Where this works
+
+This skill depends on spawning independent sub-agents in parallel (the `Agent`/Task tool), which is available in:
+
+- **Claude Code** (yes)
+- **Claude Cowork** (yes)
+
+It will **not** fully work in regular Claude.ai chat (web, desktop, or mobile app) — that interface has no sub-agent spawning. In plain chat, Claude can only simulate the 5 perspectives sequentially, in a single response, without true parallelism or blind (anonymized) peer review. The result is a rougher approximation, not the full workflow described below.
 
 ---
 

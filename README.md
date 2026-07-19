@@ -1,8 +1,22 @@
-# AI Advisor Council
+# Idea Council
 
 A Claude skill that spans 5 distinct AI advisor perspectives inside a single Claude session, has them peer-review each other, and synthesizes a final verdict.
 
 Inspired by Andrej Karpathy's [LLM Council](https://github.com/karpathy/llm-council) methodology. Instead of querying multiple different models, this version uses Claude sub-agents, each assigned a different thinking style.
+
+## How this differs from the original LLM Council
+
+Karpathy's original queries **several different model vendors** (GPT, Gemini, Claude, Grok, etc.) and compares genuinely distinct outputs — real diversity from different training data and architectures.
+
+This skill instead spawns **5 Claude sub-agents**, all on the **same underlying model**, each given a different persona. It simulates perspective diversity through prompting, not true cross-vendor diversity. The council surfaces different angles of reasoning, but shares the same underlying training and blind spots — it can't catch a bias baked into the model itself the way a true multi-vendor council could.
+
+## Where this works
+
+Requires spawning independent sub-agents in parallel, which needs:
+
+- **Claude Code** — yes
+- **Claude Cowork** — yes
+- **Regular Claude.ai chat** (web/desktop/mobile) — no. That interface can't spawn parallel sub-agents, so it can at best simulate the 5 perspectives sequentially in one response, without true parallelism or blind peer review.
 
 ## What's in this repo
 
