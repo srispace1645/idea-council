@@ -33,7 +33,19 @@ Requires spawning independent sub-agents in parallel, which needs:
 
 ## How to install
 
-1. Download `SKILL.md` from this repo.
+### Option 1: Let Claude install it for you (Cowork or Claude Code)
+
+Open a new chat and paste this in:
+
+> Please install this Claude skill for me. The SKILL.md file lives in this GitHub repo: https://github.com/srispace1645/Idea-council
+>
+> Set it up so I can start using it. Walk me through anything you need from me.
+
+Claude will fetch the file and either add it for you or tell you exactly where to upload it.
+
+### Option 2: Manual install
+
+1. Download [`SKILL.md`](https://github.com/srispace1645/Idea-council/blob/main/SKILL.md) from this repo.
 2. In Claude (Claude Code or Cowork), go to Settings > Capabilities > Skills, and add it — either upload the file directly or create a new skill and paste in its contents.
 
 ## How to use
